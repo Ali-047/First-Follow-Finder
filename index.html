@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>محاسبه FIRST و FOLLOW</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>محاسبه مجموعه‌های FIRST و FOLLOW</h1>
+    <p class="lead">گرامر را به صورت JSON وارد کن و روی "محاسبه" کلیک کن.</p>
+
+    <div class="card">
+      <label>گرامر (ساختار JSON)</label>
+      <textarea id="grammarInput" dir="ltr" spellcheck="false">{
+  "E": ["T E'"],
+  "E'": ["+ T E'", "ε"],
+  "T": ["F T'"],
+  "T'": ["* F T'", "ε"],
+  "F": ["( E )", "id"]
+}</textarea>
+
+      <button id="computeBtn">محاسبه</button>
+      <pre id="message" class="small">نتیجه در پایین نمایش داده می‌شود...</pre>
+    </div>
+
+    <div class="results" id="resultsArea" style="display:none">
+      <div class="set">
+        <h3>FIRST</h3>
+        <pre id="firstOut"></pre>
+      </div>
+      <div class="set">
+        <h3>FOLLOW</h3>
+        <pre id="followOut"></pre>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
